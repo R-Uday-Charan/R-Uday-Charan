@@ -1,2 +1,0 @@
-{"timestamp":"2026-12-13T10:00:00Z","agent":"lab-win10","rule_id":"100001","level":"3","description":"Synthetic file created in disposable test folder","source":"fictional_fixture","disposition":"needs_review"}
-{"timestamp":"2026-12-13T10:02:00Z","agent":"lab-win10","rule_id":"100002","level":"2","description":"Synthetic benign file modification","source":"fictional_fixture","disposition":"benign"}
