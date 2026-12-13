@@ -1,15 +1,14 @@
-# Lab alert JSONL format
+# Alert input format
 
-The repository's small fixture format is for training, triage exercises, and validating data structure. It is **not** a Wazuh export schema. Every fixture record must contain exactly these string fields:
+The utility consumes one JSON object per line in the structure used by Wazuh's JSON alert output. It reads only the following fields:
 
-| Field | Meaning |
-|---|---|
-| timestamp | ISO 8601 timestamp (UTC recommended) |
-| agent | Lab endpoint label; use anonymized labels |
-| rule_id | Numeric string for a rule identifier |
-| level | Numeric string for a severity/level |
-| description | Short event description |
-| source | Fixture or provenance label |
-| disposition | One of `needs_review`, `benign`, `confirmed`, `false_positive` |
+- `timestamp`: ISO 8601 date/time string
+- `agent.id`: non-empty agent identifier
+- `agent.name`: non-empty agent name
+- `rule.id`: numeric rule identifier (string or integer)
+- `rule.level`: integer between 0 and 15
+- `rule.description`: non-empty description
 
-The included rows are fictional synthetic examples, not captured security telemetry. Never publish real usernames, public IPs, tokens, hostnames, or personal data in fixtures.
+Other Wazuh alert fields are ignored. In particular, the utility does not display raw logs, agent IP addresses, or arbitrary event data.
+
+The sample file `data/wazuh-alerts.sample.jsonl` is synthetic fixture data written to exercise the expected structure. Its rule IDs and descriptions are examples, not assertions that those rules exist in a stock Wazuh installation. Do not use the fixture as evidence of actual detections.
