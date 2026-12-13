@@ -1,5 +1,7 @@
 # Wazuh alert analysis utility
 
+[![CI](https://github.com/R-Uday-Charan/R-Uday-Charan/actions/workflows/mini-soc-lab.yml/badge.svg)](https://github.com/R-Uday-Charan/R-Uday-Charan/actions/workflows/mini-soc-lab.yml)
+
 This directory contains a small, dependency-free Python utility for summarizing Wazuh alert exports, alongside the home-lab documentation.
 
 ## What it does
@@ -10,11 +12,11 @@ This directory contains a small, dependency-free Python utility for summarizing 
 - Produces aggregate counts by severity level, rule ID, and agent.
 - Avoids printing raw event logs, agent IP addresses, or arbitrary event fields.
 
-It intentionally does **not** claim to detect attacks, change Wazuh rules, or replace the Wazuh dashboard. Treat it as a lightweight local triage/reporting helper.
+It intentionally does **not** claim to detect attacks, change Wazuh rules, or replace the Wazuh dashboard. Treat it as a lightweight local triage/reporting helper. The code and documentation are covered by the repository's [MIT License](../../LICENSE).
 
 ## Requirements
 
-- Python 3.10 or later
+- Python 3.10 or later (CI tested on 3.10, 3.11, and 3.12)
 - No third-party Python packages
 
 ## Run it
@@ -40,8 +42,8 @@ Wazuh alert exports may contain usernames, IP addresses, hostnames, file paths, 
 python -m unittest discover -s tests -v
 ```
 
-The repository's GitHub Actions workflow runs the unit tests on pushes and pull requests affecting this project.
+The repository's GitHub Actions workflow runs the unit tests and CLI smoke test on Python 3.10, 3.11, and 3.12 for pushes and pull requests affecting this project.
 
 ## Relation to the lab
 
-See the [lab setup and experiment notes](LAB_SETUP.md), [architecture diagram](docs/architecture.md), [alert data format](FORMAT.md), [evidence template](EVIDENCE_TEMPLATE.md), and [contribution guide](CONTRIBUTING.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
+See the [lab setup and experiment notes](LAB_SETUP.md), [architecture diagram](docs/architecture.md), [alert data format](FORMAT.md), [evidence template](EVIDENCE_TEMPLATE.md), [contribution guide](CONTRIBUTING.md), [changelog](CHANGELOG.md), and [roadmap](ROADMAP.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
