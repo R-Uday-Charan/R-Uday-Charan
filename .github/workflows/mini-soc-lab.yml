@@ -1,4 +1,4 @@
-name: Mini SOC lab checks
+name: Mini SOC lab continuous integration checks
 
 on:
   push:
