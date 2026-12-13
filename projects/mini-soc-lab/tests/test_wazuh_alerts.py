@@ -58,7 +58,14 @@ class WazuhAlertTests(unittest.TestCase):
     def test_invalid_json_reports_line_number(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "invalid.jsonl"
-            path.write_text('{"timestamp": "ok"}\n{bad json\n', encoding="utf-8")
+            valid_record = {
+                "timestamp": "2026-12-13T10:00:00Z",
+                "agent": {"id": "001", "name": "lab-win10"},
+                "rule": {"id": "100001", "level": 5, "description": "synthetic test"},
+            }
+            path.write_text(
+                json.dumps(valid_record) + "\n{bad json\n", encoding="utf-8"
+            )
             with self.assertRaisesRegex(AlertFormatError, "line 2"):
                 load_alerts(path)
 
