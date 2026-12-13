@@ -44,6 +44,15 @@ class WazuhAlertTests(unittest.TestCase):
         with self.assertRaisesRegex(AlertFormatError, "between 0 and 15"):
             parse_alert(record)
 
+    def test_rejects_non_integer_level(self):
+        record = {
+            "timestamp": "2026-12-13T10:00:00Z",
+            "agent": {"id": "001", "name": "lab-win10"},
+            "rule": {"id": "100001", "level": 5.5, "description": "test"},
+        }
+        with self.assertRaisesRegex(AlertFormatError, "must be an integer"):
+            parse_alert(record)
+
     def test_filters_by_severity_and_agent(self):
         alerts = load_alerts(FIXTURE)
         selected = filter_alerts(alerts, min_level=5, agent="LAB-WIN10")
