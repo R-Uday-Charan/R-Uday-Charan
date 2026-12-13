@@ -1,76 +1,47 @@
-# Mini SOC Lab with Wazuh
+# Wazuh alert analysis utility
 
-A home-lab project for learning endpoint telemetry, file-integrity monitoring (FIM), and alert triage in a controlled virtual environment.
+This directory contains a small, dependency-free Python utility for summarizing Wazuh alert exports, alongside the home-lab documentation.
 
-> **Status:** Learning lab / documentation. This repository describes the setup and experiments; it is not a production SOC deployment or a packaged detection product.
+## What it does
 
-## Lab topology
+- Reads newline-delimited JSON records from a Wazuh `alerts.json`-style export.
+- Validates the alert timestamp, agent identity, rule identifier, rule level, and description.
+- Filters by minimum rule level, agent name, or rule ID.
+- Produces aggregate counts by severity level, rule ID, and agent.
+- Avoids printing raw event logs, agent IP addresses, or arbitrary event fields.
 
-- **Windows 10 endpoint** — Wazuh agent and monitored test directory
-- **Ubuntu virtual machine** — Wazuh manager and dashboard
-- **Kali Linux virtual machine** — controlled security-testing source
-- **Virtualization:** VMware Workstation
+It intentionally does **not** claim to detect attacks, change Wazuh rules, or replace the Wazuh dashboard. Treat it as a lightweight local triage/reporting helper.
 
-Keep the VMs on an isolated host-only or otherwise deliberately restricted lab network. Do not expose the manager dashboard or agent ports publicly. Use snapshots and disposable test data.
+## Requirements
 
-## Learning objectives
+- Python 3.10 or later
+- No third-party Python packages
 
-- Enroll and validate an endpoint agent.
-- Observe endpoint security events in the SIEM.
-- Configure File Integrity Monitoring for a dedicated test directory.
-- Investigate file creation, modification, and deletion events.
-- Practice alert triage and correlate simulated activity with endpoint telemetry.
-- Document tuning decisions and false-positive/noise reduction.
+## Run it
 
-## FIM scope
+From this directory:
 
-The Windows lab endpoint was configured to monitor a dedicated user test directory (rather than broad system paths) to reduce alert noise. Example benign test actions include creating, editing, renaming, and deleting sample files in that directory.
+```bash
+python wazuh_alerts.py data/wazuh-alerts.sample.jsonl
+python wazuh_alerts.py data/wazuh-alerts.sample.jsonl --min-level 5
+python wazuh_alerts.py data/wazuh-alerts.sample.jsonl --agent lab-win10 --format json
+python wazuh_alerts.py /path/to/alerts.json --rule-id 100001
+```
 
-When reviewing alerts, record:
-1. Timestamp and endpoint
-2. Rule / alert identifier
-3. Event category and affected path
-4. Expected versus observed behavior
-5. Whether the alert is actionable or noisy
-6. Follow-up tuning or investigation
+The input is read-only. The utility does not connect to a Wazuh manager or modify alert files. Use an exported copy of alerts, not a live file being written by the manager.
 
-## Controlled scenarios
+## Data handling
 
-Experiments in this lab included:
-- Authentication-failure / brute-force-style event simulation against lab-only services
-- A harmless file-change simulation to exercise FIM
-- Review of Windows Defender-related events
+Wazuh alert exports may contain usernames, IP addresses, hostnames, file paths, command lines, and other sensitive details. Keep local exports private and redact them before sharing. The tool only displays aggregate results from the fields it validates. The included sample records are clearly marked synthetic and do not represent observed attacks or real Wazuh alerts.
 
-Run security simulations only against systems you own or are explicitly authorized to test. Avoid destructive payloads; use benign test artifacts and snapshots.
+## Tests
 
-## Suggested reproducible workflow
+```bash
+python -m unittest discover -s tests -v
+```
 
-1. Create isolated VMs and take clean snapshots.
-2. Install and configure Wazuh manager/dashboard on Ubuntu.
-3. Install the Wazuh agent on the Windows endpoint and enroll it with the manager.
-4. Confirm the endpoint is healthy and events are arriving.
-5. Configure FIM for a dedicated test folder.
-6. Generate benign file operations and inspect the resulting alerts.
-7. Record the alert evidence, configuration, and any tuning.
-8. Revert snapshots when finished.
+The repository's GitHub Actions workflow runs the unit tests on pushes and pull requests affecting this project.
 
-Exact installation commands and version-specific configuration should be added after validating them against the versions used in the lab; this write-up intentionally does not invent a tested command sequence.
+## Relation to the lab
 
-## Evidence to add
-
-For a stronger reproducible project page, attach sanitized screenshots or exports showing:
-- Lab topology and VM network mode
-- Agent connected/healthy status
-- FIM alert for a benign file operation
-- One investigated alert with a concise triage note
-- Relevant Wazuh configuration with secrets, addresses, and personal data removed
-
-## Limitations
-
-- This is a small virtual lab, not representative of enterprise scale.
-- Simulated events demonstrate detection workflow, not real-world attack efficacy.
-- No claim is made about detection coverage, false-positive rate, or production readiness.
-
-## Contributions
-
-Suggestions, corrections, and reproducibility improvements are welcome. Please include the Wazuh version, operating system, steps to reproduce, and sanitized evidence when reporting an issue.
+See [the lab setup and detection workflow](README.md), [the alert data format](FORMAT.md), and [the contribution guide](CONTRIBUTING.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
