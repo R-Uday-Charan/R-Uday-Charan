@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wazuh-alert-summary"
+version = "0.2.0"
+description = "A privacy-conscious, dependency-free CLI for summarizing Wazuh JSON alert exports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "R. Uday Charan" }
+]
+keywords = ["wazuh", "security", "siem", "soc", "alerts", "incident-response"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+wazuh-alerts = "wazuh_alerts:main"
+
+[project.urls]
+Homepage = "https://github.com/R-Uday-Charan/R-Uday-Charan/tree/main/projects/mini-soc-lab"
+Repository = "https://github.com/R-Uday-Charan/R-Uday-Charan"
+Issues = "https://github.com/R-Uday-Charan/R-Uday-Charan/issues"
+
+[tool.setuptools]
+py-modules = ["wazuh_alerts"]
