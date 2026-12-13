@@ -22,6 +22,8 @@ jobs:
       - name: Run unit tests
         working-directory: projects/mini-soc-lab
         run: python -m unittest discover -s tests -v
-      - name: Validate fixture file
+      - name: Validate synthetic JSONL fixtures
         working-directory: projects/mini-soc-lab
-        run: python tools/validate_alerts.py data/sample-alerts.jsonl
+        run: |
+          python tools/validate_alerts.py data/sample-alerts.jsonl
+          python wazuh_alerts.py data/wazuh-alerts.sample.jsonl --format json
