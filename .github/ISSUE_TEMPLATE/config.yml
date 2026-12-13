@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Wazuh documentation
+    url: https://documentation.wazuh.com/current/
+    about: Check the official documentation for version-specific behavior.
+  - name: Security reporting policy
+    url: https://github.com/R-Uday-Charan/R-Uday-Charan/blob/main/SECURITY.md
+    about: Report sensitive security concerns privately, not in a public issue.
