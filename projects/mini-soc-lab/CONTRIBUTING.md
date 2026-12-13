@@ -2,6 +2,10 @@
 
 Thanks for helping make this learning lab and its Python alert-analysis utility clearer, safer, and easier to reproduce.
 
+## Current validation request
+
+The project is looking for independent compatibility checks against sanitized exports from different Wazuh versions. See [issue #3](https://github.com/R-Uday-Charan/R-Uday-Charan/issues/3) for the exact request and privacy requirements.
+
 ## Good contributions
 
 - Correcting inaccurate or outdated Wazuh configuration guidance
