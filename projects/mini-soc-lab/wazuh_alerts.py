@@ -30,13 +30,11 @@ def _required_text(value: Any, field: str, line_number: int) -> str:
 def _integer(value: Any, field: str, line_number: int) -> int:
     if isinstance(value, bool):
         raise AlertFormatError(f"line {line_number}: '{field}' must be an integer")
-    try:
-        number = int(value)
-    except (TypeError, ValueError):
-        raise AlertFormatError(
-            f"line {line_number}: '{field}' must be an integer"
-        ) from None
-    return number
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    raise AlertFormatError(f"line {line_number}: '{field}' must be an integer")
 
 
 def parse_alert(record: Any, line_number: int = 1) -> dict[str, Any]:
