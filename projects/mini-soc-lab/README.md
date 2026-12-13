@@ -61,4 +61,4 @@ The repository's GitHub Actions workflow runs the unit tests and CLI smoke test 
 
 ## Relation to the lab
 
-See the [lab setup and experiment notes](LAB_SETUP.md), [architecture diagram](docs/architecture.md), [alert data format](FORMAT.md), [evidence template](EVIDENCE_TEMPLATE.md), [contribution guide](CONTRIBUTING.md), [changelog](CHANGELOG.md), and [roadmap](ROADMAP.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
+See the [lab setup and experiment notes](LAB_SETUP.md), [architecture diagram](docs/architecture.md), [alert data format](FORMAT.md), [evidence template](EVIDENCE_TEMPLATE.md), [contribution guide](CONTRIBUTING.md), [building and release guide](BUILDING.md), [changelog](CHANGELOG.md), and [roadmap](ROADMAP.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
