@@ -44,4 +44,4 @@ The repository's GitHub Actions workflow runs the unit tests on pushes and pull 
 
 ## Relation to the lab
 
-See [the lab setup and detection workflow](README.md), [the alert data format](FORMAT.md), and [the contribution guide](CONTRIBUTING.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
+See the [lab setup and experiment notes](LAB_SETUP.md), [architecture diagram](docs/architecture.md), [alert data format](FORMAT.md), [evidence template](EVIDENCE_TEMPLATE.md), and [contribution guide](CONTRIBUTING.md). The examples are educational and should only be used with systems and data you own or are authorized to assess.
