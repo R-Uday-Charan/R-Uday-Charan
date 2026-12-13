@@ -1,1 +1,2 @@
-# No third-party Python dependencies; validator uses the standard library.
+# Runtime dependencies: Python standard library only.
+# Build and test tooling is configured separately in pyproject.toml and CI.
