@@ -9,8 +9,8 @@ Cybersecurity undergraduate at **VIT Bhopal University** interested in security 
 
 ## Featured work
 
-- [Mini SOC Lab — Wazuh (documentation, synthetic alert fixtures, validator and CI)](projects/mini-soc-lab/README.md)
-- [Mini SOC lab contribution guide](projects/mini-soc-lab/CONTRIBUTING.md)
+- [Mini SOC Lab — Wazuh (lab notes, Wazuh alert summarizer, tests and CI)](projects/mini-soc-lab/README.md)
+- [Lab setup](projects/mini-soc-lab/LAB_SETUP.md) · [Architecture](projects/mini-soc-lab/docs/architecture.md) · [Contribution guide](projects/mini-soc-lab/CONTRIBUTING.md)
 
 ### Mini SOC Lab — Wazuh
 A home lab built with a Windows endpoint, Ubuntu-based Wazuh manager, and Kali Linux. Experiments include endpoint telemetry, file integrity monitoring, and controlled security-event simulations.
@@ -38,3 +38,5 @@ A Java project using CSV-backed data for student/course management.
 ---
 
 *Open to learning from and contributing to useful open-source security projects.*
+
+This repository is licensed under the [MIT License](LICENSE).
