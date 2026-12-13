@@ -1,12 +1,13 @@
-# Contributing to the Mini SOC Lab documentation
+# Contributing to the Mini SOC Lab
 
-Thanks for helping make this learning lab clearer, safer, and easier to reproduce.
+Thanks for helping make this learning lab and its Python alert-analysis utility clearer, safer, and easier to reproduce.
 
 ## Good contributions
 
 - Correcting inaccurate or outdated Wazuh configuration guidance
 - Adding tested, version-pinned setup steps
 - Improving lab diagrams or alert-triage explanations
+- Adding unit tests for the alert-analysis utility
 - Adding safe, non-destructive test cases
 - Clarifying troubleshooting and isolation recommendations
 
@@ -16,7 +17,8 @@ Thanks for helping make this learning lab clearer, safer, and easier to reproduc
 2. State the operating system and Wazuh version tested.
 3. Include exact steps and expected versus observed results.
 4. Remove secrets, tokens, public IPs, personal data, and identifying logs/screenshots.
-5. Keep demonstrations benign and non-destructive.
+5. Run the test suite with `python -m unittest discover -s tests -v`.
+6. Keep demonstrations benign and non-destructive.
 
 ## Pull request checklist
 
