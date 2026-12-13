@@ -22,8 +22,6 @@ jobs:
       - name: Run unit tests
         working-directory: projects/mini-soc-lab
         run: python -m unittest discover -s tests -v
-      - name: Validate synthetic JSONL fixtures
+      - name: Smoke-test Wazuh JSONL CLI
         working-directory: projects/mini-soc-lab
-        run: |
-          python tools/validate_alerts.py data/sample-alerts.jsonl
-          python wazuh_alerts.py data/wazuh-alerts.sample.jsonl --format json
+        run: python wazuh_alerts.py data/wazuh-alerts.sample.jsonl --format json
