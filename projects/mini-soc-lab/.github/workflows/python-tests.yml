@@ -1,0 +1,25 @@
+name: Mini SOC lab validator
+
+on:
+  push:
+    paths:
+      - "projects/mini-soc-lab/**"
+  pull_request:
+    paths:
+      - "projects/mini-soc-lab/**"
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run validator unit tests
+        working-directory: projects/mini-soc-lab
+        run: python -m unittest discover -s tests -v
+      - name: Validate example JSONL
+        working-directory: projects/mini-soc-lab
+        run: python tools/validate_alerts.py data/sample-alerts.jsonl
