@@ -13,7 +13,7 @@ Cybersecurity undergraduate at **VIT Bhopal University** interested in security 
 - [Lab setup](projects/mini-soc-lab/LAB_SETUP.md) · [Architecture](projects/mini-soc-lab/docs/architecture.md) · [Contribution guide](projects/mini-soc-lab/CONTRIBUTING.md)
 
 ### Mini SOC Lab — Wazuh
-A home lab built with a Windows endpoint, Ubuntu-based Wazuh manager, and Kali Linux. Experiments include endpoint telemetry, file integrity monitoring, and controlled security-event simulations.
+A home lab built with a Windows endpoint, Ubuntu-based Wazuh manager, and Kali Linux, with a dependency-free Python utility for summarizing exported Wazuh alerts. The project includes synthetic fixtures, automated tests, CI, safe-use guidance, and reproducibility notes.
 
 ### Image Steganography
 A project exploring hiding text and image data in images using **LSB** and **DCT** techniques.
